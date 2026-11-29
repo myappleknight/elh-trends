@@ -4,6 +4,10 @@ What Taiwan media are reporting on, ranked, charted and mapped. Updated twice a 
 
 台灣媒體今天在報導什麼？這個 API 提供話題排行、每日熱度與縣市地圖，每天更新兩次。
 
+[![Watch the 45-second demo](https://i.ytimg.com/vi/LZT81ZRYF7g/hqdefault.jpg)](https://youtu.be/LZT81ZRYF7g)
+
+▶ 45-second demo video 示範影片: https://youtu.be/LZT81ZRYF7g
+
 - **Dashboard 儀表板**: https://api.easylifehub.net/trends/ (English: `?lang=en`)
 - **Daily archive 每日存檔**: https://api.easylifehub.net/trends/day/
 - **OpenAPI**: https://api.easylifehub.net/trends/openapi.json
