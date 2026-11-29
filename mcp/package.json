@@ -1,0 +1,34 @@
+{
+  "name": "elh-trends-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for the ELH Taiwan Trending Topics API: what Taiwan media are reporting on now, topic heat history, categories and county map",
+  "type": "module",
+  "bin": {
+    "elh-trends-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "taiwan",
+    "trends",
+    "trending-topics",
+    "news",
+    "marketing",
+    "traditional-chinese"
+  ],
+  "license": "MIT",
+  "mcpName": "io.github.myappleknight/elh-trends",
+  "homepage": "https://api.easylifehub.net/trends/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myappleknight/elh-trends.git",
+    "directory": "mcp"
+  }
+}

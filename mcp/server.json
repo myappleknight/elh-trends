@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.myappleknight/elh-trends",
+  "description": "Taiwan trending topics from Chinese-language media: daily ranking, heat history, categories.",
+  "websiteUrl": "https://api.easylifehub.net/trends/",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "elh-trends-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ELH_TRENDS_KEY",
+          "description": "API key. Free 3-day trial key: POST https://api.easylifehub.net/trends/v1/keys. Paid plans unlock the top 3 and full history.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.easylifehub.net/trends/mcp",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "API key (free 3-day trial: POST https://api.easylifehub.net/trends/v1/keys)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/myappleknight/elh-trends",
+    "source": "github",
+    "subfolder": "mcp"
+  }
+}
