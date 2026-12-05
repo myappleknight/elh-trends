@@ -1,0 +1,16 @@
+{
+  "name": "elh-trends",
+  "version": "0.1.0",
+  "description": "JavaScript client for the ELH Taiwan Trending Topics API: what Taiwan media are reporting on, ranked and charted. Supports x402 pay-per-request.",
+  "type": "module",
+  "main": "index.mjs",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.mjs" } },
+  "files": ["index.mjs", "index.d.ts", "README.md"],
+  "engines": { "node": ">=18" },
+  "keywords": ["taiwan", "trending", "news", "trends", "api", "x402", "mcp"],
+  "homepage": "https://api.easylifehub.net/trends/",
+  "repository": { "type": "git", "url": "git+https://github.com/myappleknight/elh-trends.git", "directory": "sdk/js" },
+  "author": "Amano Hands Studio (ELH) <support@easylifehub.net>",
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elh-trends"
+version = "0.1.0"
+description = "Python client for the ELH Taiwan Trending Topics API: what Taiwan media are reporting on, ranked and charted."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Amano Hands Studio (ELH)", email = "support@easylifehub.net" }]
+keywords = ["taiwan", "trending", "news", "trends", "api", "x402", "mcp"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Natural Language :: Chinese (Traditional)"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://api.easylifehub.net/trends/"
+Source = "https://github.com/myappleknight/elh-trends"
+Documentation = "https://api.easylifehub.net/trends/openapi.json"

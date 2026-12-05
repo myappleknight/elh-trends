@@ -6,7 +6,7 @@ import { createInterface } from "node:readline";
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 const PERIOD = { type: "integer", enum: [1, 3, 7, 15, 20], description: "Window in days ending on `date` (1 = that day only). Free trial keys: 1, 3, 7." };
 const DATE = { type: "string", format: "date", description: "Taipei date YYYY-MM-DD; defaults to the latest day with data. Paid plans only for past dates." };
 const ID = { type: "integer", description: "Topic id from trends_top / trends_search_topics" };
@@ -35,11 +35,18 @@ export const TOOLS = [
     request: (a) => ({ path: "/v1/classify", method: "POST", body: { text: String(a.text ?? "").slice(0, 2000) } }) },
   { name: "trends_account", description: "Current plan, remaining quota, expiry and what is unlocked for the configured API key.",
     inputSchema: { type: "object", properties: {} }, request: () => ({ path: "/v1/me" }) },
+  { name: "trends_charts", description: "Taiwan streaming charts with movement: music (top songs, daily, 50), drama-tv and drama-film (top shows and films, weekly, 10), ai-drama (most-watched AI-made short dramas and videos in the last 7 days, daily, 20, with video links). Each item has rank, change vs previous period, new/return/up/down, streak, peak rank and first seen. Omit chart to list charts. The latest period is free; `at` (past periods) needs a paid plan.",
+    inputSchema: { type: "object", properties: { chart: { type: "string", enum: ["music", "drama-tv", "drama-film", "ai-drama"] }, at: { type: "string", format: "date", description: "Past period date YYYY-MM-DD (paid plans)" } } },
+    request: (a) => ({ path: a.chart ? `/v1/charts/${encodeURIComponent(a.chart)}?${qs({ at: a.at })}` : "/v1/charts" }) },
+  { name: "trends_pricing", description: "Prices and how to pay: free trial key, 30-day plans (USD and TWD, PayPal or ECPay, no auto-renewal) and x402 pay-per-request in USDC on Base (Light 0.005, Standard 0.01, Advanced 0.02) with the endpoints in each tier. Read-only; this tool never charges.",
+    inputSchema: { type: "object", properties: {} }, request: () => ({ path: "/v1/billing/plans" }) },
+  { name: "trends_status", description: "Service status: data freshness, collectors OK in the last 24 hours, chart dates, payment methods available and x402 network. Free.",
+    inputSchema: { type: "object", properties: {} }, request: () => ({ path: "/v1/status" }) },
 ];
 
 function qs(o) { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v !== undefined && v !== null && v !== "") p.set(k, String(v)); return p.toString(); }
 
-export const INSTRUCTIONS = "Taiwan media topic heat (Traditional Chinese news). Heat = media coverage, not search volume. Without a key the API is web-only; get a free 3-day trial key with POST https://api.easylifehub.net/trends/v1/keys. Top 3 topics and long history need a paid plan: https://api.easylifehub.net/trends/#plans";
+export const INSTRUCTIONS = "Taiwan media topic heat (Traditional Chinese news). Heat = media coverage, not search volume. Without a key the API is web-only; get a free 3-day trial key with POST https://api.easylifehub.net/trends/v1/keys. Top 3 topics and long history need a paid plan: https://api.easylifehub.net/trends/#plans . Agents without a key can also pay per request with x402 (USDC on Base) when calling the REST API directly; see trends_pricing. Tools here never make payments.";
 
 /** 處理一則 JSON-RPC 訊息；fetchApi(req) 回傳 { ok, text } */
 export async function rpc(msg, fetchApi) {

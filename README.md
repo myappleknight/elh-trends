@@ -41,7 +41,17 @@ curl -X POST https://api.easylifehub.net/trends/v1/keys
 curl -H "x-api-key: trd_..." "https://api.easylifehub.net/trends/v1/trends?period=7&limit=20"
 ```
 
-More examples are in [`examples/`](examples).
+More examples are in [`examples/`](examples). Try it in Colab: [examples/colab.ipynb](https://colab.research.google.com/github/myappleknight/elh-trends/blob/main/examples/colab.ipynb).
+
+## Pay per request with x402 · x402 按次付費
+
+No key needed: AI agents can pay **0.005–0.02 USDC on Base** per request. Without a key, paid endpoints answer HTTP 402 with x402 v2 payment terms. See [`examples/x402`](examples/x402).
+不用金鑰，AI 代理人可以每次付 0.005～0.02 USDC（Base 鏈）。
+
+## SDKs
+
+- Python: [`sdk/python`](sdk/python) — `pip install elh-trends`
+- JavaScript: [`sdk/js`](sdk/js) — `npm install elh-trends`
 
 ## MCP server
 

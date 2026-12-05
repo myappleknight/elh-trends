@@ -3,12 +3,12 @@
   "name": "io.github.myappleknight/elh-trends",
   "description": "Taiwan trending topics from Chinese-language media: daily ranking, heat history, categories.",
   "websiteUrl": "https://api.easylifehub.net/trends/",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "elh-trends-mcp",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "transport": {
         "type": "stdio"
       },
@@ -35,10 +35,5 @@
         }
       ]
     }
-  ],
-  "repository": {
-    "url": "https://github.com/myappleknight/elh-trends",
-    "source": "github",
-    "subfolder": "mcp"
-  }
+  ]
 }
