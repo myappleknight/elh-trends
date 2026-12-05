@@ -13,6 +13,8 @@ What Taiwan media are reporting on, ranked, charted and mapped. Updated twice a 
 - **OpenAPI**: https://api.easylifehub.net/trends/openapi.json
 - **RapidAPI**: https://rapidapi.com/chiachunchang/api/taiwan-trending-topics
 - **MCP**: `npx -y elh-trends-mcp`, or remote `https://api.easylifehub.net/trends/mcp`
+- **Postman**: https://www.postman.com/myappleknight-7114376/elh-taiwan-trending-topics-api/overview
+- **Hugging Face**: https://huggingface.co/spaces/myappleknight/taiwan-trending-topics
 
 Heat means **media coverage**: how many independent outlets reported a topic, then how many articles they ran (de-duplicated). It is not search volume or social buzz. Topic names are returned in Traditional Chinese, as they were published.
 
