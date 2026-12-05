@@ -11,6 +11,7 @@ What Taiwan media are reporting on, ranked, charted and mapped. Updated twice a 
 - **Dashboard 儀表板**: https://api.easylifehub.net/trends/ (English: `?lang=en`)
 - **Daily archive 每日存檔**: https://api.easylifehub.net/trends/day/
 - **OpenAPI**: https://api.easylifehub.net/trends/openapi.json
+- **API docs 說明文件**: https://api.easylifehub.net/trends/docs
 - **RapidAPI**: https://rapidapi.com/chiachunchang/api/taiwan-trending-topics
 - **MCP**: `npx -y elh-trends-mcp`, or remote `https://api.easylifehub.net/trends/mcp`
 - **Postman**: https://www.postman.com/myappleknight-7114376/elh-taiwan-trending-topics-api/overview
